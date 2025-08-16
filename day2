@@ -1,0 +1,25 @@
+public class MissingNumber {
+    public static int findMissing(int[] arr) {
+        int n = arr.length + 1; // since one number is missing
+        long totalSum = (long) n * (n + 1) / 2; // sum of 1..n
+        long arraySum = 0;
+        for (int num : arr) {
+            arraySum += num;
+        }
+        return (int)(totalSum - arraySum);
+    }
+
+    public static void main(String[] args) {
+        int[] arr1 = {1, 2, 4, 5};
+        System.out.println("Missing number: " + findMissing(arr1)); // 3
+
+        int[] arr2 = {2, 3, 4, 5};
+        System.out.println("Missing number: " + findMissing(arr2)); // 1
+
+        int[] arr3 = {1, 2, 3, 4};
+        System.out.println("Missing number: " + findMissing(arr3)); // 5
+
+        int[] arr4 = {1};
+        System.out.println("Missing number: " + findMissing(arr4)); // 2
+    }
+}
